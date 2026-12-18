@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ab.plumbing - 2027 Plan</title>
+<style>
+  :root{
+    --ink:#16202b; --ink2:#3d4a57; --mute:#6b7785; --line:#dfe4ea; --soft:#f4f6f8;
+    --brand:#0d4f8b; --brand-soft:#e7f0f9; --good:#1d7a4a; --good-soft:#e5f4ec;
+    --warn:#a85d00; --warn-soft:#fdf1e1; --bad:#b0302a; --bad-soft:#fbe9e8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff;color:var(--ink);
+    font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:1320px;margin:0 auto;padding:48px 48px 56px}
+  header.top{border-bottom:3px solid var(--brand);padding-bottom:22px;margin-bottom:28px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  h1{font-size:30px;line-height:1.2;margin:6px 0 8px;letter-spacing:-.01em}
+  .meta{color:var(--mute);font-size:13px}
+  h2{font-size:21px;margin:44px 0 6px;padding-top:6px;letter-spacing:-.005em;display:flex;gap:12px;align-items:baseline}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:8px;
+    background:var(--brand);color:#fff;font-size:15px;font-weight:700;flex:none;position:relative;top:-2px}
+  .q{color:var(--ink2);font-style:italic;margin:0 0 14px 42px;font-size:14px}
+  h3{font-size:16px;margin:22px 0 6px;color:var(--brand)}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 12px;padding-left:22px} li{margin:3px 0}
+  .answer{background:var(--brand-soft);border-left:4px solid var(--brand);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 14px}
+  .answer b:first-child{color:var(--brand)}
+  .summary{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:22px}
+  .summary h3{margin-top:0;color:var(--ink)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 10px}
+  .kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi .v{font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .kpi .l{font-size:12.5px;color:var(--mute);line-height:1.35}
+  table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:600;color:var(--ink2);font-size:12.5px}
+  td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.c,th.c{text-align:center}
+  .y{color:var(--good);font-weight:700}.x{color:var(--bad);font-weight:700}.p{color:var(--warn);font-weight:700}
+  .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:20px;white-space:nowrap}
+  .t-bad{background:var(--bad-soft);color:var(--bad)} .t-warn{background:var(--warn-soft);color:var(--warn)}
+  .t-good{background:var(--good-soft);color:var(--good)} .t-info{background:var(--brand-soft);color:var(--brand)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card h4{margin:0 0 6px;font-size:14.5px}
+  .note{font-size:12.5px;color:var(--mute)}
+  .pick{border:2px solid var(--good);background:var(--good-soft);border-radius:10px;padding:14px 18px;margin:10px 0 14px}
+  .pick h4{margin:0 0 6px;color:var(--good);font-size:15px}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:4px;word-break:break-all}
+  .small td,.small th{font-size:12.5px;padding:5px 8px}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+  @media (max-width:760px){.wrap{padding:24px 18px}.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.q{margin-left:0}}
+  @media print{ @page{margin:0} body{margin:0} }
+  .season td.hi{background:var(--good-soft);color:var(--good);font-weight:700}
+  .season td.lo{background:var(--bad-soft);color:var(--bad);font-weight:700}
+  td ul{margin:4px 0 0;padding-left:18px}
+  h2 .num{min-width:30px}
+  .boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 18px}
+  .pbox{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+  .pbox .ph{background:var(--brand);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pbox.comp .ph{background:#3d4a57}
+  .pbox.sum .ph{background:var(--good)}
+  .pbox .url{font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+  .pbox.comp .url,.pbox.sum .url{font-family:inherit;font-size:14px}
+  .pbox .ph .tag{background:#fff}
+  .pbox dl{margin:0;padding:8px 12px;display:grid;grid-template-columns:92px 1fr;gap:5px 10px;flex:1}
+  .pbox dt{font-weight:600;color:var(--mute);font-size:12px}
+  .pbox dd{margin:0}
+  .pbox dd ul{margin:0;padding-left:16px}
+  .pbox .pf{background:var(--soft);border-top:1px solid var(--line);padding:6px 12px;font-size:12px;font-weight:600;color:var(--ink2)}
+  .pbox.sum ul{margin:8px 12px 10px;padding-left:18px}
+  h4.sub{font-size:14.5px;margin:18px 0 4px;color:var(--ink)}
+  @media (max-width:760px){.boxes{grid-template-columns:1fr}}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 14px;margin:6px 0 12px;font-size:13px}
+  .legend .lnote{flex-basis:100%;color:var(--mute);font-size:12px}
+  table.q2t{table-layout:fixed}
+  table.q2t th{font-size:11px;word-break:break-word}
+  table.q2t td code{font-size:11px}
+  .legend{display:block}
+  .legend .lrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 0}
+  .legend .lrow+.lrow{border-top:1px solid var(--line)}
+  .legend .lh{font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);min-width:78px}
+  .legend .sep{width:1px;height:18px;background:#c5ccd4}
+  .legend .lnote{border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+  h3{font-size:18px;color:var(--ink);margin:30px 0 10px;padding:0 0 6px 12px;border-left:4px solid var(--brand);border-bottom:1px solid var(--line)}
+  table.plan{table-layout:fixed}
+</style>
+<style>
+  .chartbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px 8px;margin:8px 0 12px}
+  .chartbox .ct{font-weight:700;font-size:13.5px;margin-bottom:2px}
+  .chartbox .cs{font-size:12px;color:var(--mute);margin-bottom:6px}
+  .ylg{font-size:12px;color:var(--ink2);display:flex;gap:14px;margin-top:4px}
+  .ylg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+  .svc{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+  .peak{display:inline-block;background:var(--good-soft);color:var(--good);font-weight:700;border-radius:20px;padding:2px 12px;font-size:13px;margin-right:8px}
+  .lg{font-size:12px;color:var(--mute);margin:4px 0 10px}
+  .lg span{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px -1px 10px}
+  h5.tt{font-size:13px;margin:14px 0 2px;color:var(--ink2)}
+  @media (max-width:760px){.svc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">A&amp;B Plumbing · Hickory, NC | Catawba, NC</div>
+  <h1>Ab.plumbing - 2027 Plan</h1>
+  <div class="meta">Prepared December 14, 2026</div>
+</header>
+
+<h2><span class="num">1</span>Peak seasons for the priority services</h2>
+<p class="q">When demand for each priority service peaks, shown year by year.</p>
+
+<div class="summary">
+<h3>Notes</h3>
+<ul>
+<li><b>Source:</b> Google Trends, December 2021 to December 13, 2026, shown month by month for each year. December 2026 only covers the first two weeks.</li>
+<li><b>What the numbers mean:</b> they are not the number of searches. They are a score from 0 to 100 that shows how busy searches were. 100 is the busiest week in the last 5 years, and 50 means half as busy. Compare numbers within the same table, not between tables.</li>
+<li><b>2025 and 2026 are higher:</b> scores for all of these searches jumped from mid-2025, so those years sit above 2022–2024. Look at which months are highest in each year, not at which year is higher.</li>
+</ul>
+</div>
+
+<h3>Peak season summary</h3>
+<table class="small">
+<tr><th>Service</th><th>Peak months</th><th>What each year shows</th></tr>
+<tr><td><b>a.</b> Water heater and tankless (upgrade existing pages; create Water Heater Replacement, Tankless Maintenance and Heat Pump Water Heater)</td><td>December–February</td><td>The highest month was January (2023, 2024, 2025) or December (2022) in every year from 2022 through 2025, and February ranked second or third each year.</td></tr>
+<tr><td><b>b.</b> Leak Detection and Slab Leak Repair</td><td>May–August</td><td>The highest month fell in May–August in 2023 (May), 2024 (May), 2025 (August) and 2026 (May). Slab leak peaked in August in both 2025 and 2026.</td></tr>
+<tr><td><b>b.</b> Sewer Line Replacement</td><td>July–August</td><td>August was the highest month in 2025 (68); June–August led 2026 (77–78).</td></tr>
+<tr><td><b>b.</b> Repiping</td><td>July–August</td><td>July was the highest month in 2023 and 2026, and August in 2025.</td></tr>
+</table>
+
+<h3>a. Water heater and tankless pages</h3>
+<p><span class="peak">Peak: December–February</span></p>
+<div class="lg">In the tables: <span style="background:#e5f4ec;border:1px solid #1d7a4a"></span>highest month of that year <span style="background:#fbe9e8;border:1px solid #b0302a"></span>lowest month of that year. Years where values stay within 2 points all year are marked "No clear peak".</div>
+<div class="svc"><div><div class="chartbox"><div class="ct">Tankless water heater</div><div class="cs">Google Trends interest by month, one line per year</div><svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Tankless water heater" style="max-width:640px"><line x1="36" x2="628" y1="224.0" y2="224.0" stroke="#e6eaef"/><text x="30" y="228.0" font-size="10.5" fill="#6b7785" text-anchor="end">0</text><line x1="36" x2="628" y1="172.0" y2="172.0" stroke="#e6eaef"/><text x="30" y="176.0" font-size="10.5" fill="#6b7785" text-anchor="end">20</text><line x1="36" x2="628" y1="120.0" y2="120.0" stroke="#e6eaef"/><text x="30" y="124.0" font-size="10.5" fill="#6b7785" text-anchor="end">40</text><line x1="36" x2="628" y1="68.0" y2="68.0" stroke="#e6eaef"/><text x="30" y="72.0" font-size="10.5" fill="#6b7785" text-anchor="end">60</text><line x1="36" x2="628" y1="16.0" y2="16.0" stroke="#e6eaef"/><text x="30" y="20.0" font-size="10.5" fill="#6b7785" text-anchor="end">80</text><text x="36.0" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jan</text><text x="89.8" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Feb</text><text x="143.6" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Mar</text><text x="197.5" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Apr</text><text x="251.3" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">May</text><text x="305.1" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jun</text><text x="358.9" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jul</text><text x="412.7" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Aug</text><text x="466.5" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Sep</text><text x="520.4" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Oct</text><text x="574.2" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Nov</text><text x="628.0" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Dec</text><polyline points="36.0,120.0 89.8,117.4 143.6,130.4 197.5,159.0 251.3,161.6 305.1,159.0 358.9,153.8 412.7,159.0 466.5,166.8 520.4,153.8 574.2,156.4 628.0,65.4" fill="none" stroke="#c9d6e3" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="120.0" r="2.4" fill="#c9d6e3"/><circle cx="89.8" cy="117.4" r="2.4" fill="#c9d6e3"/><circle cx="143.6" cy="130.4" r="2.4" fill="#c9d6e3"/><circle cx="197.5" cy="159.0" r="2.4" fill="#c9d6e3"/><circle cx="251.3" cy="161.6" r="2.4" fill="#c9d6e3"/><circle cx="305.1" cy="159.0" r="2.4" fill="#c9d6e3"/><circle cx="358.9" cy="153.8" r="2.4" fill="#c9d6e3"/><circle cx="412.7" cy="159.0" r="2.4" fill="#c9d6e3"/><circle cx="466.5" cy="166.8" r="2.4" fill="#c9d6e3"/><circle cx="520.4" cy="153.8" r="2.4" fill="#c9d6e3"/><circle cx="574.2" cy="156.4" r="2.4" fill="#c9d6e3"/><circle cx="628.0" cy="65.4" r="2.4" fill="#c9d6e3"/><polyline points="36.0,114.8 89.8,133.0 143.6,140.8 197.5,140.8 251.3,146.0 305.1,151.2 358.9,151.2 412.7,159.0 466.5,169.4 520.4,153.8 574.2,146.0 628.0,140.8" fill="none" stroke="#9fb3c8" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="114.8" r="2.4" fill="#9fb3c8"/><circle cx="89.8" cy="133.0" r="2.4" fill="#9fb3c8"/><circle cx="143.6" cy="140.8" r="2.4" fill="#9fb3c8"/><circle cx="197.5" cy="140.8" r="2.4" fill="#9fb3c8"/><circle cx="251.3" cy="146.0" r="2.4" fill="#9fb3c8"/><circle cx="305.1" cy="151.2" r="2.4" fill="#9fb3c8"/><circle cx="358.9" cy="151.2" r="2.4" fill="#9fb3c8"/><circle cx="412.7" cy="159.0" r="2.4" fill="#9fb3c8"/><circle cx="466.5" cy="169.4" r="2.4" fill="#9fb3c8"/><circle cx="520.4" cy="153.8" r="2.4" fill="#9fb3c8"/><circle cx="574.2" cy="146.0" r="2.4" fill="#9fb3c8"/><circle cx="628.0" cy="140.8" r="2.4" fill="#9fb3c8"/><polyline points="36.0,125.2 89.8,140.8 143.6,146.0 197.5,148.6 251.3,159.0 305.1,159.0 358.9,159.0 412.7,161.6 466.5,161.6 520.4,159.0 574.2,151.2 628.0,133.0" fill="none" stroke="#6f8fb0" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="125.2" r="2.4" fill="#6f8fb0"/><circle cx="89.8" cy="140.8" r="2.4" fill="#6f8fb0"/><circle cx="143.6" cy="146.0" r="2.4" fill="#6f8fb0"/><circle cx="197.5" cy="148.6" r="2.4" fill="#6f8fb0"/><circle cx="251.3" cy="159.0" r="2.4" fill="#6f8fb0"/><circle cx="305.1" cy="159.0" r="2.4" fill="#6f8fb0"/><circle cx="358.9" cy="159.0" r="2.4" fill="#6f8fb0"/><circle cx="412.7" cy="161.6" r="2.4" fill="#6f8fb0"/><circle cx="466.5" cy="161.6" r="2.4" fill="#6f8fb0"/><circle cx="520.4" cy="159.0" r="2.4" fill="#6f8fb0"/><circle cx="574.2" cy="151.2" r="2.4" fill="#6f8fb0"/><circle cx="628.0" cy="133.0" r="2.4" fill="#6f8fb0"/><polyline points="36.0,104.4 89.8,130.4 143.6,135.6 197.5,148.6 251.3,159.0 305.1,140.8 358.9,135.6 412.7,138.2 466.5,146.0 520.4,143.4 574.2,138.2 628.0,109.6" fill="none" stroke="#2f6aa3" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36.0" cy="104.4" r="2.4" fill="#2f6aa3"/><circle cx="89.8" cy="130.4" r="2.4" fill="#2f6aa3"/><circle cx="143.6" cy="135.6" r="2.4" fill="#2f6aa3"/><circle cx="197.5" cy="148.6" r="2.4" fill="#2f6aa3"/><circle cx="251.3" cy="159.0" r="2.4" fill="#2f6aa3"/><circle cx="305.1" cy="140.8" r="2.4" fill="#2f6aa3"/><circle cx="358.9" cy="135.6" r="2.4" fill="#2f6aa3"/><circle cx="412.7" cy="138.2" r="2.4" fill="#2f6aa3"/><circle cx="466.5" cy="146.0" r="2.4" fill="#2f6aa3"/><circle cx="520.4" cy="143.4" r="2.4" fill="#2f6aa3"/><circle cx="574.2" cy="138.2" r="2.4" fill="#2f6aa3"/><circle cx="628.0" cy="109.6" r="2.4" fill="#2f6aa3"/><polyline points="36.0,88.8 89.8,81.0 143.6,120.0 197.5,81.0 251.3,88.8 305.1,88.8 358.9,135.6 412.7,125.2 466.5,133.0 520.4,138.2 574.2,138.2 628.0,125.2" fill="none" stroke="#0b2f57" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36.0" cy="88.8" r="2.4" fill="#0b2f57"/><circle cx="89.8" cy="81.0" r="2.4" fill="#0b2f57"/><circle cx="143.6" cy="120.0" r="2.4" fill="#0b2f57"/><circle cx="197.5" cy="81.0" r="2.4" fill="#0b2f57"/><circle cx="251.3" cy="88.8" r="2.4" fill="#0b2f57"/><circle cx="305.1" cy="88.8" r="2.4" fill="#0b2f57"/><circle cx="358.9" cy="135.6" r="2.4" fill="#0b2f57"/><circle cx="412.7" cy="125.2" r="2.4" fill="#0b2f57"/><circle cx="466.5" cy="133.0" r="2.4" fill="#0b2f57"/><circle cx="520.4" cy="138.2" r="2.4" fill="#0b2f57"/><circle cx="574.2" cy="138.2" r="2.4" fill="#0b2f57"/><circle cx="628.0" cy="125.2" r="2.4" fill="#0b2f57"/></svg><div class="ylg"><span><i style="background:#c9d6e3"></i>2022</span><span><i style="background:#9fb3c8"></i>2023</span><span><i style="background:#6f8fb0"></i>2024</span><span><i style="background:#2f6aa3"></i>2025</span><span><i style="background:#0b2f57"></i>2026</span></div></div></div><div><ul>
+<li><b>The same winter peak every year.</b> The highest month for tankless searches was January or December in every year from 2022 through 2025, and February ranked second or third each year. January was the top month in 2023 (42), 2024 (38) and 2025 (46); December was the top month in 2022 (61).</li>
+<li><b>The low comes in late summer.</b> August–September was the lowest point in 2022 (22), 2023 (21) and 2024 (24).</li>
+<li><b>2026 rose all year.</b> With interest climbing through the year, 2026 peaked in February and April (55), with January close behind (52).</li>
+<li><b>The local market fits:</b> 42% of Catawba County homes were built before 1980 (aging tanks), and 73% heat with electricity (the market for electric tank and heat pump water heaters).</li></ul></div></div><h5 class="tt">Tankless water heater</h5><table class="small season"><tr><th>Year</th><th class="n">Jan</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Apr</th><th class="n">May</th><th class="n">Jun</th><th class="n">Jul</th><th class="n">Aug</th><th class="n">Sep</th><th class="n">Oct</th><th class="n">Nov</th><th class="n">Dec</th><th>Highest month</th></tr><tr><td><b>2022</b></td><td class="n">40</td><td class="n">41</td><td class="n">36</td><td class="n">25</td><td class="n">24</td><td class="n">25</td><td class="n">27</td><td class="n">25</td><td class="n lo">22</td><td class="n">27</td><td class="n">26</td><td class="n hi">61</td><td>Dec (61)</td></tr><tr><td><b>2023</b></td><td class="n hi">42</td><td class="n">35</td><td class="n">32</td><td class="n">32</td><td class="n">30</td><td class="n">28</td><td class="n">28</td><td class="n">25</td><td class="n lo">21</td><td class="n">27</td><td class="n">30</td><td class="n">32</td><td>Jan (42)</td></tr><tr><td><b>2024</b></td><td class="n hi">38</td><td class="n">32</td><td class="n">30</td><td class="n">29</td><td class="n">25</td><td class="n">25</td><td class="n">25</td><td class="n lo">24</td><td class="n lo">24</td><td class="n">25</td><td class="n">28</td><td class="n">35</td><td>Jan (38)</td></tr><tr><td><b>2025</b></td><td class="n hi">46</td><td class="n">36</td><td class="n">34</td><td class="n">29</td><td class="n lo">25</td><td class="n">32</td><td class="n">34</td><td class="n">33</td><td class="n">30</td><td class="n">31</td><td class="n">33</td><td class="n">44</td><td>Jan (46)</td></tr><tr><td><b>2026</b></td><td class="n">52</td><td class="n hi">55</td><td class="n">40</td><td class="n hi">55</td><td class="n">52</td><td class="n">52</td><td class="n">34</td><td class="n">38</td><td class="n">35</td><td class="n lo">33</td><td class="n lo">33</td><td class="n">38</td><td>Feb, Apr (55)</td></tr></table><h5 class="tt">Tankless water heater repair</h5><table class="small season"><tr><th>Year</th><th class="n">Jan</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Apr</th><th class="n">May</th><th class="n">Jun</th><th class="n">Jul</th><th class="n">Aug</th><th class="n">Sep</th><th class="n">Oct</th><th class="n">Nov</th><th class="n">Dec</th><th>Highest month</th></tr><tr><td><b>2022</b></td><td class="n hi">9</td><td class="n hi">9</td><td class="n">7</td><td class="n">6</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n lo">4</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">7</td><td>Jan, Feb (9)</td></tr><tr><td><b>2023</b></td><td class="n">6</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n lo">3</td><td class="n">4</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n hi">8</td><td>Dec (8)</td></tr><tr><td><b>2024</b></td><td class="n hi">9</td><td class="n">6</td><td class="n">6</td><td class="n">6</td><td class="n">5</td><td class="n">5</td><td class="n">6</td><td class="n">5</td><td class="n lo">4</td><td class="n">5</td><td class="n">5</td><td class="n">7</td><td>Jan (9)</td></tr><tr><td><b>2025</b></td><td class="n lo">9</td><td class="n">14</td><td class="n">16</td><td class="n">19</td><td class="n">21</td><td class="n">22</td><td class="n hi">47</td><td class="n">45</td><td class="n">43</td><td class="n">37</td><td class="n">32</td><td class="n">35</td><td>Jul (47)</td></tr><tr><td><b>2026</b></td><td class="n lo">34</td><td class="n">47</td><td class="n">44</td><td class="n">57</td><td class="n">67</td><td class="n">66</td><td class="n">64</td><td class="n">62</td><td class="n">53</td><td class="n">50</td><td class="n">48</td><td class="n hi">68</td><td>Dec (68)</td></tr></table><h5 class="tt">Water heater replacement</h5><table class="small season"><tr><th>Year</th><th class="n">Jan</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Apr</th><th class="n">May</th><th class="n">Jun</th><th class="n">Jul</th><th class="n">Aug</th><th class="n">Sep</th><th class="n">Oct</th><th class="n">Nov</th><th class="n">Dec</th><th>Highest month</th></tr><tr><td><b>2022</b></td><td class="n">10</td><td class="n">11</td><td class="n">11</td><td class="n">10</td><td class="n">10</td><td class="n">10</td><td class="n">10</td><td class="n">10</td><td class="n lo">9</td><td class="n">10</td><td class="n">11</td><td class="n hi">12</td><td>Dec (12)</td></tr><tr><td><b>2023</b></td><td class="n">12</td><td class="n">12</td><td class="n">12</td><td class="n">11</td><td class="n">11</td><td class="n">12</td><td class="n">12</td><td class="n">12</td><td class="n">11</td><td class="n">12</td><td class="n">12</td><td class="n">13</td><td>No clear peak (11–13)</td></tr><tr><td><b>2024</b></td><td class="n hi">14</td><td class="n">12</td><td class="n lo">11</td><td class="n lo">11</td><td class="n lo">11</td><td class="n">12</td><td class="n lo">11</td><td class="n">12</td><td class="n lo">11</td><td class="n">12</td><td class="n">13</td><td class="n hi">14</td><td>Jan, Dec (14)</td></tr><tr><td><b>2025</b></td><td class="n lo">17</td><td class="n">18</td><td class="n">18</td><td class="n lo">17</td><td class="n">18</td><td class="n">18</td><td class="n">25</td><td class="n">26</td><td class="n hi">29</td><td class="n">27</td><td class="n">25</td><td class="n">26</td><td>Sep (29)</td></tr><tr><td><b>2026</b></td><td class="n">29</td><td class="n">35</td><td class="n">40</td><td class="n hi">87</td><td class="n">69</td><td class="n">79</td><td class="n">85</td><td class="n">65</td><td class="n">28</td><td class="n lo">26</td><td class="n">28</td><td class="n">29</td><td>Apr (87)</td></tr></table>
+
+<h3>b. New service pages</h3>
+
+<h4 class="sub">Leak Detection and Slab Leak Repair</h4>
+<p><span class="peak">Peak: May–August</span></p>
+<div class="svc"><div><div class="chartbox"><div class="ct">Leak detection</div><div class="cs">Google Trends interest by month, one line per year</div><svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Leak detection" style="max-width:640px"><line x1="36" x2="628" y1="224.0" y2="224.0" stroke="#e6eaef"/><text x="30" y="228.0" font-size="10.5" fill="#6b7785" text-anchor="end">0</text><line x1="36" x2="628" y1="172.0" y2="172.0" stroke="#e6eaef"/><text x="30" y="176.0" font-size="10.5" fill="#6b7785" text-anchor="end">20</text><line x1="36" x2="628" y1="120.0" y2="120.0" stroke="#e6eaef"/><text x="30" y="124.0" font-size="10.5" fill="#6b7785" text-anchor="end">40</text><line x1="36" x2="628" y1="68.0" y2="68.0" stroke="#e6eaef"/><text x="30" y="72.0" font-size="10.5" fill="#6b7785" text-anchor="end">60</text><line x1="36" x2="628" y1="16.0" y2="16.0" stroke="#e6eaef"/><text x="30" y="20.0" font-size="10.5" fill="#6b7785" text-anchor="end">80</text><text x="36.0" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jan</text><text x="89.8" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Feb</text><text x="143.6" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Mar</text><text x="197.5" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Apr</text><text x="251.3" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">May</text><text x="305.1" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jun</text><text x="358.9" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jul</text><text x="412.7" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Aug</text><text x="466.5" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Sep</text><text x="520.4" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Oct</text><text x="574.2" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Nov</text><text x="628.0" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Dec</text><polyline points="36.0,140.8 89.8,211.0 143.6,192.8 197.5,200.6 251.3,192.8 305.1,148.6 358.9,156.4 412.7,182.4 466.5,203.2 520.4,211.0 574.2,224.0 628.0,211.0" fill="none" stroke="#c9d6e3" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="140.8" r="2.4" fill="#c9d6e3"/><circle cx="89.8" cy="211.0" r="2.4" fill="#c9d6e3"/><circle cx="143.6" cy="192.8" r="2.4" fill="#c9d6e3"/><circle cx="197.5" cy="200.6" r="2.4" fill="#c9d6e3"/><circle cx="251.3" cy="192.8" r="2.4" fill="#c9d6e3"/><circle cx="305.1" cy="148.6" r="2.4" fill="#c9d6e3"/><circle cx="358.9" cy="156.4" r="2.4" fill="#c9d6e3"/><circle cx="412.7" cy="182.4" r="2.4" fill="#c9d6e3"/><circle cx="466.5" cy="203.2" r="2.4" fill="#c9d6e3"/><circle cx="520.4" cy="211.0" r="2.4" fill="#c9d6e3"/><circle cx="574.2" cy="224.0" r="2.4" fill="#c9d6e3"/><circle cx="628.0" cy="211.0" r="2.4" fill="#c9d6e3"/><polyline points="36.0,208.4 89.8,192.8 143.6,211.0 197.5,208.4 251.3,156.4 305.1,177.2 358.9,187.6 412.7,159.0 466.5,208.4 520.4,195.4 574.2,195.4 628.0,172.0" fill="none" stroke="#9fb3c8" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="208.4" r="2.4" fill="#9fb3c8"/><circle cx="89.8" cy="192.8" r="2.4" fill="#9fb3c8"/><circle cx="143.6" cy="211.0" r="2.4" fill="#9fb3c8"/><circle cx="197.5" cy="208.4" r="2.4" fill="#9fb3c8"/><circle cx="251.3" cy="156.4" r="2.4" fill="#9fb3c8"/><circle cx="305.1" cy="177.2" r="2.4" fill="#9fb3c8"/><circle cx="358.9" cy="187.6" r="2.4" fill="#9fb3c8"/><circle cx="412.7" cy="159.0" r="2.4" fill="#9fb3c8"/><circle cx="466.5" cy="208.4" r="2.4" fill="#9fb3c8"/><circle cx="520.4" cy="195.4" r="2.4" fill="#9fb3c8"/><circle cx="574.2" cy="195.4" r="2.4" fill="#9fb3c8"/><circle cx="628.0" cy="172.0" r="2.4" fill="#9fb3c8"/><polyline points="36.0,161.6 89.8,192.8 143.6,174.6 197.5,169.4 251.3,148.6 305.1,187.6 358.9,172.0 412.7,156.4 466.5,169.4 520.4,179.8 574.2,174.6 628.0,187.6" fill="none" stroke="#6f8fb0" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="161.6" r="2.4" fill="#6f8fb0"/><circle cx="89.8" cy="192.8" r="2.4" fill="#6f8fb0"/><circle cx="143.6" cy="174.6" r="2.4" fill="#6f8fb0"/><circle cx="197.5" cy="169.4" r="2.4" fill="#6f8fb0"/><circle cx="251.3" cy="148.6" r="2.4" fill="#6f8fb0"/><circle cx="305.1" cy="187.6" r="2.4" fill="#6f8fb0"/><circle cx="358.9" cy="172.0" r="2.4" fill="#6f8fb0"/><circle cx="412.7" cy="156.4" r="2.4" fill="#6f8fb0"/><circle cx="466.5" cy="169.4" r="2.4" fill="#6f8fb0"/><circle cx="520.4" cy="179.8" r="2.4" fill="#6f8fb0"/><circle cx="574.2" cy="174.6" r="2.4" fill="#6f8fb0"/><circle cx="628.0" cy="187.6" r="2.4" fill="#6f8fb0"/><polyline points="36.0,138.2 89.8,161.6 143.6,130.4 197.5,114.8 251.3,99.2 305.1,34.2 358.9,29.0 412.7,26.4 466.5,83.6 520.4,112.2 574.2,133.0 628.0,127.8" fill="none" stroke="#2f6aa3" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36.0" cy="138.2" r="2.4" fill="#2f6aa3"/><circle cx="89.8" cy="161.6" r="2.4" fill="#2f6aa3"/><circle cx="143.6" cy="130.4" r="2.4" fill="#2f6aa3"/><circle cx="197.5" cy="114.8" r="2.4" fill="#2f6aa3"/><circle cx="251.3" cy="99.2" r="2.4" fill="#2f6aa3"/><circle cx="305.1" cy="34.2" r="2.4" fill="#2f6aa3"/><circle cx="358.9" cy="29.0" r="2.4" fill="#2f6aa3"/><circle cx="412.7" cy="26.4" r="2.4" fill="#2f6aa3"/><circle cx="466.5" cy="83.6" r="2.4" fill="#2f6aa3"/><circle cx="520.4" cy="112.2" r="2.4" fill="#2f6aa3"/><circle cx="574.2" cy="133.0" r="2.4" fill="#2f6aa3"/><circle cx="628.0" cy="127.8" r="2.4" fill="#2f6aa3"/><polyline points="36.0,114.8 89.8,86.2 143.6,65.4 197.5,29.0 251.3,21.2 305.1,23.8 358.9,83.6 412.7,62.8 466.5,91.4 520.4,73.2 574.2,91.4 628.0,148.6" fill="none" stroke="#0b2f57" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36.0" cy="114.8" r="2.4" fill="#0b2f57"/><circle cx="89.8" cy="86.2" r="2.4" fill="#0b2f57"/><circle cx="143.6" cy="65.4" r="2.4" fill="#0b2f57"/><circle cx="197.5" cy="29.0" r="2.4" fill="#0b2f57"/><circle cx="251.3" cy="21.2" r="2.4" fill="#0b2f57"/><circle cx="305.1" cy="23.8" r="2.4" fill="#0b2f57"/><circle cx="358.9" cy="83.6" r="2.4" fill="#0b2f57"/><circle cx="412.7" cy="62.8" r="2.4" fill="#0b2f57"/><circle cx="466.5" cy="91.4" r="2.4" fill="#0b2f57"/><circle cx="520.4" cy="73.2" r="2.4" fill="#0b2f57"/><circle cx="574.2" cy="91.4" r="2.4" fill="#0b2f57"/><circle cx="628.0" cy="148.6" r="2.4" fill="#0b2f57"/></svg><div class="ylg"><span><i style="background:#c9d6e3"></i>2022</span><span><i style="background:#9fb3c8"></i>2023</span><span><i style="background:#6f8fb0"></i>2024</span><span><i style="background:#2f6aa3"></i>2025</span><span><i style="background:#0b2f57"></i>2026</span></div></div></div><div><ul>
+<li><b>A late-spring and summer peak.</b> The highest month was May in 2023 (26), 2024 (29) and 2026 (78), and August in 2025 (76). In 2025, June–August (73–76) ran about twice the level of January–March.</li>
+<li><b>Slab leak follows the same pattern.</b> Slab leak searches peaked in August in both 2025 (93) and 2026 (65).</li>
+<li><b>No page catches it today.</b> Leak detection is an H2 on the homepage, but there's no page behind it. "plumbing leak repair hickory nc" has 84 impressions, and the best page Google finds is Same-Day at position 33.9.</li>
+<li><b>Demand:</b> "slab leak repair" has 18.1K searches/mo in the US.</li>
+<li><b>Competitors:</b> a content gap against all-county-plumbing.com and acehardwarehomeservices.com.</li></ul></div></div><h5 class="tt">Leak detection</h5><table class="small season"><tr><th>Year</th><th class="n">Jan</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Apr</th><th class="n">May</th><th class="n">Jun</th><th class="n">Jul</th><th class="n">Aug</th><th class="n">Sep</th><th class="n">Oct</th><th class="n">Nov</th><th class="n">Dec</th><th>Highest month</th></tr><tr><td><b>2022</b></td><td class="n hi">32</td><td class="n">5</td><td class="n">12</td><td class="n">9</td><td class="n">12</td><td class="n">29</td><td class="n">26</td><td class="n">16</td><td class="n">8</td><td class="n">5</td><td class="n lo">0</td><td class="n">5</td><td>Jan (32)</td></tr><tr><td><b>2023</b></td><td class="n">6</td><td class="n">12</td><td class="n lo">5</td><td class="n">6</td><td class="n hi">26</td><td class="n">18</td><td class="n">14</td><td class="n">25</td><td class="n">6</td><td class="n">11</td><td class="n">11</td><td class="n">20</td><td>May (26)</td></tr><tr><td><b>2024</b></td><td class="n">24</td><td class="n lo">12</td><td class="n">19</td><td class="n">21</td><td class="n hi">29</td><td class="n">14</td><td class="n">20</td><td class="n">26</td><td class="n">21</td><td class="n">17</td><td class="n">19</td><td class="n">14</td><td>May (29)</td></tr><tr><td><b>2025</b></td><td class="n">33</td><td class="n lo">24</td><td class="n">36</td><td class="n">42</td><td class="n">48</td><td class="n">73</td><td class="n">75</td><td class="n hi">76</td><td class="n">54</td><td class="n">43</td><td class="n">35</td><td class="n">37</td><td>Aug (76)</td></tr><tr><td><b>2026</b></td><td class="n">42</td><td class="n">53</td><td class="n">61</td><td class="n">75</td><td class="n hi">78</td><td class="n">77</td><td class="n">54</td><td class="n">62</td><td class="n">51</td><td class="n">58</td><td class="n">51</td><td class="n lo">29</td><td>May (78)</td></tr></table><h5 class="tt">Slab leak</h5><table class="small season"><tr><th>Year</th><th class="n">Jan</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Apr</th><th class="n">May</th><th class="n">Jun</th><th class="n">Jul</th><th class="n">Aug</th><th class="n">Sep</th><th class="n">Oct</th><th class="n">Nov</th><th class="n">Dec</th><th>Highest month</th></tr><tr><td><b>2022</b></td><td class="n">15</td><td class="n">15</td><td class="n hi">16</td><td class="n lo">13</td><td class="n">14</td><td class="n hi">16</td><td class="n">15</td><td class="n">15</td><td class="n">14</td><td class="n">14</td><td class="n lo">13</td><td class="n hi">16</td><td>Mar, Jun, Dec (16)</td></tr><tr><td><b>2023</b></td><td class="n hi">16</td><td class="n">14</td><td class="n">13</td><td class="n">14</td><td class="n lo">12</td><td class="n">13</td><td class="n">15</td><td class="n">14</td><td class="n">14</td><td class="n">13</td><td class="n hi">16</td><td class="n hi">16</td><td>Jan, Nov, Dec (16)</td></tr><tr><td><b>2024</b></td><td class="n hi">18</td><td class="n">17</td><td class="n">16</td><td class="n">14</td><td class="n">14</td><td class="n">13</td><td class="n">13</td><td class="n">15</td><td class="n">14</td><td class="n lo">12</td><td class="n">13</td><td class="n">14</td><td>Jan (18)</td></tr><tr><td><b>2025</b></td><td class="n lo">21</td><td class="n">27</td><td class="n">33</td><td class="n">36</td><td class="n">40</td><td class="n">52</td><td class="n">79</td><td class="n hi">93</td><td class="n">74</td><td class="n">41</td><td class="n">37</td><td class="n">41</td><td>Aug (93)</td></tr><tr><td><b>2026</b></td><td class="n">45</td><td class="n">57</td><td class="n">52</td><td class="n">54</td><td class="n">62</td><td class="n">59</td><td class="n">61</td><td class="n hi">65</td><td class="n">61</td><td class="n">53</td><td class="n lo">39</td><td class="n">41</td><td>Aug (65)</td></tr></table>
+
+<h4 class="sub">Sewer Line Replacement</h4>
+<p><span class="peak">Peak: July–August</span></p>
+<div class="svc"><div><div class="chartbox"><div class="ct">Sewer line replacement</div><div class="cs">Google Trends interest by month, one line per year</div><svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Sewer line replacement" style="max-width:640px"><line x1="36" x2="628" y1="224.0" y2="224.0" stroke="#e6eaef"/><text x="30" y="228.0" font-size="10.5" fill="#6b7785" text-anchor="end">0</text><line x1="36" x2="628" y1="172.0" y2="172.0" stroke="#e6eaef"/><text x="30" y="176.0" font-size="10.5" fill="#6b7785" text-anchor="end">20</text><line x1="36" x2="628" y1="120.0" y2="120.0" stroke="#e6eaef"/><text x="30" y="124.0" font-size="10.5" fill="#6b7785" text-anchor="end">40</text><line x1="36" x2="628" y1="68.0" y2="68.0" stroke="#e6eaef"/><text x="30" y="72.0" font-size="10.5" fill="#6b7785" text-anchor="end">60</text><line x1="36" x2="628" y1="16.0" y2="16.0" stroke="#e6eaef"/><text x="30" y="20.0" font-size="10.5" fill="#6b7785" text-anchor="end">80</text><text x="36.0" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jan</text><text x="89.8" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Feb</text><text x="143.6" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Mar</text><text x="197.5" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Apr</text><text x="251.3" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">May</text><text x="305.1" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jun</text><text x="358.9" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jul</text><text x="412.7" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Aug</text><text x="466.5" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Sep</text><text x="520.4" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Oct</text><text x="574.2" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Nov</text><text x="628.0" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Dec</text><polyline points="36.0,195.4 89.8,198.0 143.6,187.6 197.5,192.8 251.3,192.8 305.1,195.4 358.9,190.2 412.7,192.8 466.5,195.4 520.4,195.4 574.2,198.0 628.0,195.4" fill="none" stroke="#c9d6e3" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="195.4" r="2.4" fill="#c9d6e3"/><circle cx="89.8" cy="198.0" r="2.4" fill="#c9d6e3"/><circle cx="143.6" cy="187.6" r="2.4" fill="#c9d6e3"/><circle cx="197.5" cy="192.8" r="2.4" fill="#c9d6e3"/><circle cx="251.3" cy="192.8" r="2.4" fill="#c9d6e3"/><circle cx="305.1" cy="195.4" r="2.4" fill="#c9d6e3"/><circle cx="358.9" cy="190.2" r="2.4" fill="#c9d6e3"/><circle cx="412.7" cy="192.8" r="2.4" fill="#c9d6e3"/><circle cx="466.5" cy="195.4" r="2.4" fill="#c9d6e3"/><circle cx="520.4" cy="195.4" r="2.4" fill="#c9d6e3"/><circle cx="574.2" cy="198.0" r="2.4" fill="#c9d6e3"/><circle cx="628.0" cy="195.4" r="2.4" fill="#c9d6e3"/><polyline points="36.0,192.8 89.8,195.4 143.6,195.4 197.5,190.2 251.3,195.4 305.1,200.6 358.9,192.8 412.7,192.8 466.5,198.0 520.4,198.0 574.2,195.4 628.0,203.2" fill="none" stroke="#9fb3c8" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="192.8" r="2.4" fill="#9fb3c8"/><circle cx="89.8" cy="195.4" r="2.4" fill="#9fb3c8"/><circle cx="143.6" cy="195.4" r="2.4" fill="#9fb3c8"/><circle cx="197.5" cy="190.2" r="2.4" fill="#9fb3c8"/><circle cx="251.3" cy="195.4" r="2.4" fill="#9fb3c8"/><circle cx="305.1" cy="200.6" r="2.4" fill="#9fb3c8"/><circle cx="358.9" cy="192.8" r="2.4" fill="#9fb3c8"/><circle cx="412.7" cy="192.8" r="2.4" fill="#9fb3c8"/><circle cx="466.5" cy="198.0" r="2.4" fill="#9fb3c8"/><circle cx="520.4" cy="198.0" r="2.4" fill="#9fb3c8"/><circle cx="574.2" cy="195.4" r="2.4" fill="#9fb3c8"/><circle cx="628.0" cy="203.2" r="2.4" fill="#9fb3c8"/><polyline points="36.0,195.4 89.8,198.0 143.6,195.4 197.5,195.4 251.3,195.4 305.1,195.4 358.9,198.0 412.7,195.4 466.5,198.0 520.4,198.0 574.2,195.4 628.0,195.4" fill="none" stroke="#6f8fb0" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="195.4" r="2.4" fill="#6f8fb0"/><circle cx="89.8" cy="198.0" r="2.4" fill="#6f8fb0"/><circle cx="143.6" cy="195.4" r="2.4" fill="#6f8fb0"/><circle cx="197.5" cy="195.4" r="2.4" fill="#6f8fb0"/><circle cx="251.3" cy="195.4" r="2.4" fill="#6f8fb0"/><circle cx="305.1" cy="195.4" r="2.4" fill="#6f8fb0"/><circle cx="358.9" cy="198.0" r="2.4" fill="#6f8fb0"/><circle cx="412.7" cy="195.4" r="2.4" fill="#6f8fb0"/><circle cx="466.5" cy="198.0" r="2.4" fill="#6f8fb0"/><circle cx="520.4" cy="198.0" r="2.4" fill="#6f8fb0"/><circle cx="574.2" cy="195.4" r="2.4" fill="#6f8fb0"/><circle cx="628.0" cy="195.4" r="2.4" fill="#6f8fb0"/><polyline points="36.0,179.8 89.8,159.0 143.6,153.8 197.5,146.0 251.3,130.4 305.1,127.8 358.9,60.2 412.7,47.2 466.5,86.2 520.4,122.6 574.2,127.8 628.0,122.6" fill="none" stroke="#2f6aa3" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36.0" cy="179.8" r="2.4" fill="#2f6aa3"/><circle cx="89.8" cy="159.0" r="2.4" fill="#2f6aa3"/><circle cx="143.6" cy="153.8" r="2.4" fill="#2f6aa3"/><circle cx="197.5" cy="146.0" r="2.4" fill="#2f6aa3"/><circle cx="251.3" cy="130.4" r="2.4" fill="#2f6aa3"/><circle cx="305.1" cy="127.8" r="2.4" fill="#2f6aa3"/><circle cx="358.9" cy="60.2" r="2.4" fill="#2f6aa3"/><circle cx="412.7" cy="47.2" r="2.4" fill="#2f6aa3"/><circle cx="466.5" cy="86.2" r="2.4" fill="#2f6aa3"/><circle cx="520.4" cy="122.6" r="2.4" fill="#2f6aa3"/><circle cx="574.2" cy="127.8" r="2.4" fill="#2f6aa3"/><circle cx="628.0" cy="122.6" r="2.4" fill="#2f6aa3"/><polyline points="36.0,120.0 89.8,91.4 143.6,78.4 197.5,52.4 251.3,60.2 305.1,21.2 358.9,23.8 412.7,23.8 466.5,73.2 520.4,81.0 574.2,107.0 628.0,99.2" fill="none" stroke="#0b2f57" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36.0" cy="120.0" r="2.4" fill="#0b2f57"/><circle cx="89.8" cy="91.4" r="2.4" fill="#0b2f57"/><circle cx="143.6" cy="78.4" r="2.4" fill="#0b2f57"/><circle cx="197.5" cy="52.4" r="2.4" fill="#0b2f57"/><circle cx="251.3" cy="60.2" r="2.4" fill="#0b2f57"/><circle cx="305.1" cy="21.2" r="2.4" fill="#0b2f57"/><circle cx="358.9" cy="23.8" r="2.4" fill="#0b2f57"/><circle cx="412.7" cy="23.8" r="2.4" fill="#0b2f57"/><circle cx="466.5" cy="73.2" r="2.4" fill="#0b2f57"/><circle cx="520.4" cy="81.0" r="2.4" fill="#0b2f57"/><circle cx="574.2" cy="107.0" r="2.4" fill="#0b2f57"/><circle cx="628.0" cy="99.2" r="2.4" fill="#0b2f57"/></svg><div class="ylg"><span><i style="background:#c9d6e3"></i>2022</span><span><i style="background:#9fb3c8"></i>2023</span><span><i style="background:#6f8fb0"></i>2024</span><span><i style="background:#2f6aa3"></i>2025</span><span><i style="background:#0b2f57"></i>2026</span></div></div></div><div><ul>
+<li><b>A summer peak in the last two years.</b> In 2025, searches peaked in August (68) and July (63), more than three times the January level (17). In 2026, June–August led the year (77–78).</li>
+<li><b>2022–2024 were flat.</b> Values stayed between 8 and 14 all year, too low on this scale to show a clear peak.</li>
+<li><b>Search Console:</b> "sewer line repair hickory" has 139 impressions at position 13.9, split across 7 different URLs, so no single page gets the credit.</li>
+<li><b>Demand:</b> 9.9K searches/mo in the US.</li>
+<li><b>Housing:</b> 47% of Hickory homes were built before 1980, so many sewer lines are old.</li>
+<li><b>Competitors:</b> a content gap against all-county-plumbing.com and acehardwarehomeservices.com.</li></ul></div></div><h5 class="tt">Sewer line replacement</h5><table class="small season"><tr><th>Year</th><th class="n">Jan</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Apr</th><th class="n">May</th><th class="n">Jun</th><th class="n">Jul</th><th class="n">Aug</th><th class="n">Sep</th><th class="n">Oct</th><th class="n">Nov</th><th class="n">Dec</th><th>Highest month</th></tr><tr><td><b>2022</b></td><td class="n">11</td><td class="n lo">10</td><td class="n hi">14</td><td class="n">12</td><td class="n">12</td><td class="n">11</td><td class="n">13</td><td class="n">12</td><td class="n">11</td><td class="n">11</td><td class="n lo">10</td><td class="n">11</td><td>Mar (14)</td></tr><tr><td><b>2023</b></td><td class="n">12</td><td class="n">11</td><td class="n">11</td><td class="n hi">13</td><td class="n">11</td><td class="n">9</td><td class="n">12</td><td class="n">12</td><td class="n">10</td><td class="n">10</td><td class="n">11</td><td class="n lo">8</td><td>Apr (13)</td></tr><tr><td><b>2024</b></td><td class="n">11</td><td class="n">10</td><td class="n">11</td><td class="n">11</td><td class="n">11</td><td class="n">11</td><td class="n">10</td><td class="n">11</td><td class="n">10</td><td class="n">10</td><td class="n">11</td><td class="n">11</td><td>No clear peak (10–11)</td></tr><tr><td><b>2025</b></td><td class="n lo">17</td><td class="n">25</td><td class="n">27</td><td class="n">30</td><td class="n">36</td><td class="n">37</td><td class="n">63</td><td class="n hi">68</td><td class="n">53</td><td class="n">39</td><td class="n">37</td><td class="n">39</td><td>Aug (68)</td></tr><tr><td><b>2026</b></td><td class="n lo">40</td><td class="n">51</td><td class="n">56</td><td class="n">66</td><td class="n">63</td><td class="n hi">78</td><td class="n">77</td><td class="n">77</td><td class="n">58</td><td class="n">55</td><td class="n">45</td><td class="n">48</td><td>Jun (78)</td></tr></table>
+
+<h4 class="sub">Repiping</h4>
+<p><span class="peak">Peak: July–August</span></p>
+<div class="svc"><div><div class="chartbox"><div class="ct">Repiping</div><div class="cs">Google Trends interest by month, one line per year</div><svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Repiping" style="max-width:640px"><line x1="36" x2="628" y1="224.0" y2="224.0" stroke="#e6eaef"/><text x="30" y="228.0" font-size="10.5" fill="#6b7785" text-anchor="end">0</text><line x1="36" x2="628" y1="182.4" y2="182.4" stroke="#e6eaef"/><text x="30" y="186.4" font-size="10.5" fill="#6b7785" text-anchor="end">20</text><line x1="36" x2="628" y1="140.8" y2="140.8" stroke="#e6eaef"/><text x="30" y="144.8" font-size="10.5" fill="#6b7785" text-anchor="end">40</text><line x1="36" x2="628" y1="99.2" y2="99.2" stroke="#e6eaef"/><text x="30" y="103.2" font-size="10.5" fill="#6b7785" text-anchor="end">60</text><line x1="36" x2="628" y1="57.6" y2="57.6" stroke="#e6eaef"/><text x="30" y="61.6" font-size="10.5" fill="#6b7785" text-anchor="end">80</text><line x1="36" x2="628" y1="16.0" y2="16.0" stroke="#e6eaef"/><text x="30" y="20.0" font-size="10.5" fill="#6b7785" text-anchor="end">100</text><text x="36.0" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jan</text><text x="89.8" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Feb</text><text x="143.6" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Mar</text><text x="197.5" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Apr</text><text x="251.3" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">May</text><text x="305.1" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jun</text><text x="358.9" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Jul</text><text x="412.7" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Aug</text><text x="466.5" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Sep</text><text x="520.4" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Oct</text><text x="574.2" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Nov</text><text x="628.0" y="242" font-size="11" fill="#3d4a57" text-anchor="middle">Dec</text><polyline points="36.0,205.3 89.8,201.1 143.6,205.3 197.5,203.2 251.3,203.2 305.1,201.1 358.9,201.1 412.7,205.3 466.5,207.4 520.4,203.2 574.2,209.4 628.0,201.1" fill="none" stroke="#c9d6e3" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="205.3" r="2.4" fill="#c9d6e3"/><circle cx="89.8" cy="201.1" r="2.4" fill="#c9d6e3"/><circle cx="143.6" cy="205.3" r="2.4" fill="#c9d6e3"/><circle cx="197.5" cy="203.2" r="2.4" fill="#c9d6e3"/><circle cx="251.3" cy="203.2" r="2.4" fill="#c9d6e3"/><circle cx="305.1" cy="201.1" r="2.4" fill="#c9d6e3"/><circle cx="358.9" cy="201.1" r="2.4" fill="#c9d6e3"/><circle cx="412.7" cy="205.3" r="2.4" fill="#c9d6e3"/><circle cx="466.5" cy="207.4" r="2.4" fill="#c9d6e3"/><circle cx="520.4" cy="203.2" r="2.4" fill="#c9d6e3"/><circle cx="574.2" cy="209.4" r="2.4" fill="#c9d6e3"/><circle cx="628.0" cy="201.1" r="2.4" fill="#c9d6e3"/><polyline points="36.0,199.0 89.8,207.4 143.6,205.3 197.5,205.3 251.3,203.2 305.1,205.3 358.9,194.9 412.7,203.2 466.5,205.3 520.4,203.2 574.2,203.2 628.0,207.4" fill="none" stroke="#9fb3c8" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="199.0" r="2.4" fill="#9fb3c8"/><circle cx="89.8" cy="207.4" r="2.4" fill="#9fb3c8"/><circle cx="143.6" cy="205.3" r="2.4" fill="#9fb3c8"/><circle cx="197.5" cy="205.3" r="2.4" fill="#9fb3c8"/><circle cx="251.3" cy="203.2" r="2.4" fill="#9fb3c8"/><circle cx="305.1" cy="205.3" r="2.4" fill="#9fb3c8"/><circle cx="358.9" cy="194.9" r="2.4" fill="#9fb3c8"/><circle cx="412.7" cy="203.2" r="2.4" fill="#9fb3c8"/><circle cx="466.5" cy="205.3" r="2.4" fill="#9fb3c8"/><circle cx="520.4" cy="203.2" r="2.4" fill="#9fb3c8"/><circle cx="574.2" cy="203.2" r="2.4" fill="#9fb3c8"/><circle cx="628.0" cy="207.4" r="2.4" fill="#9fb3c8"/><polyline points="36.0,203.2 89.8,201.1 143.6,203.2 197.5,203.2 251.3,201.1 305.1,201.1 358.9,203.2 412.7,201.1 466.5,201.1 520.4,201.1 574.2,203.2 628.0,205.3" fill="none" stroke="#6f8fb0" stroke-width="1.8" stroke-linejoin="round"/><circle cx="36.0" cy="203.2" r="2.4" fill="#6f8fb0"/><circle cx="89.8" cy="201.1" r="2.4" fill="#6f8fb0"/><circle cx="143.6" cy="203.2" r="2.4" fill="#6f8fb0"/><circle cx="197.5" cy="203.2" r="2.4" fill="#6f8fb0"/><circle cx="251.3" cy="201.1" r="2.4" fill="#6f8fb0"/><circle cx="305.1" cy="201.1" r="2.4" fill="#6f8fb0"/><circle cx="358.9" cy="203.2" r="2.4" fill="#6f8fb0"/><circle cx="412.7" cy="201.1" r="2.4" fill="#6f8fb0"/><circle cx="466.5" cy="201.1" r="2.4" fill="#6f8fb0"/><circle cx="520.4" cy="201.1" r="2.4" fill="#6f8fb0"/><circle cx="574.2" cy="203.2" r="2.4" fill="#6f8fb0"/><circle cx="628.0" cy="205.3" r="2.4" fill="#6f8fb0"/><polyline points="36.0,188.6 89.8,172.0 143.6,169.9 197.5,161.6 251.3,155.4 305.1,145.0 358.9,97.1 412.7,59.7 466.5,72.2 520.4,113.8 574.2,113.8 628.0,126.2" fill="none" stroke="#2f6aa3" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36.0" cy="188.6" r="2.4" fill="#2f6aa3"/><circle cx="89.8" cy="172.0" r="2.4" fill="#2f6aa3"/><circle cx="143.6" cy="169.9" r="2.4" fill="#2f6aa3"/><circle cx="197.5" cy="161.6" r="2.4" fill="#2f6aa3"/><circle cx="251.3" cy="155.4" r="2.4" fill="#2f6aa3"/><circle cx="305.1" cy="145.0" r="2.4" fill="#2f6aa3"/><circle cx="358.9" cy="97.1" r="2.4" fill="#2f6aa3"/><circle cx="412.7" cy="59.7" r="2.4" fill="#2f6aa3"/><circle cx="466.5" cy="72.2" r="2.4" fill="#2f6aa3"/><circle cx="520.4" cy="113.8" r="2.4" fill="#2f6aa3"/><circle cx="574.2" cy="113.8" r="2.4" fill="#2f6aa3"/><circle cx="628.0" cy="126.2" r="2.4" fill="#2f6aa3"/><polyline points="36.0,128.3 89.8,109.6 143.6,93.0 197.5,101.3 251.3,90.9 305.1,68.0 358.9,51.4 412.7,59.7 466.5,68.0 520.4,68.0 574.2,99.2 628.0,105.4" fill="none" stroke="#0b2f57" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36.0" cy="128.3" r="2.4" fill="#0b2f57"/><circle cx="89.8" cy="109.6" r="2.4" fill="#0b2f57"/><circle cx="143.6" cy="93.0" r="2.4" fill="#0b2f57"/><circle cx="197.5" cy="101.3" r="2.4" fill="#0b2f57"/><circle cx="251.3" cy="90.9" r="2.4" fill="#0b2f57"/><circle cx="305.1" cy="68.0" r="2.4" fill="#0b2f57"/><circle cx="358.9" cy="51.4" r="2.4" fill="#0b2f57"/><circle cx="412.7" cy="59.7" r="2.4" fill="#0b2f57"/><circle cx="466.5" cy="68.0" r="2.4" fill="#0b2f57"/><circle cx="520.4" cy="68.0" r="2.4" fill="#0b2f57"/><circle cx="574.2" cy="99.2" r="2.4" fill="#0b2f57"/><circle cx="628.0" cy="105.4" r="2.4" fill="#0b2f57"/></svg><div class="ylg"><span><i style="background:#c9d6e3"></i>2022</span><span><i style="background:#9fb3c8"></i>2023</span><span><i style="background:#6f8fb0"></i>2024</span><span><i style="background:#2f6aa3"></i>2025</span><span><i style="background:#0b2f57"></i>2026</span></div></div></div><div><ul>
+<li><b>A July–August peak.</b> The highest month was July in 2023 (14) and 2026 (83), and August in 2025 (79). In 2025, July–September (61–79) ran three to four times the January level (17).</li>
+<li><b>Search Console:</b> "repiping hickory nc" has 88 impressions, with the homepage at position 31.6. Google also shows A&amp;B for "corrosion of galvanized pipe" (position 22.5).</li>
+<li><b>Existing interest:</b> the galvanized-pipe blog post holds readers about 1m 47s, but there's no service page to send them to.</li>
+<li><b>Housing:</b> 47% of Hickory homes were built before 1980, many with galvanized supply lines.</li>
+<li><b>Competitors:</b> a content gap against enecoinc.com and 3rdrockplumbing.com.</li></ul></div></div><h5 class="tt">Repiping</h5><table class="small season"><tr><th>Year</th><th class="n">Jan</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Apr</th><th class="n">May</th><th class="n">Jun</th><th class="n">Jul</th><th class="n">Aug</th><th class="n">Sep</th><th class="n">Oct</th><th class="n">Nov</th><th class="n">Dec</th><th>Highest month</th></tr><tr><td><b>2022</b></td><td class="n">9</td><td class="n hi">11</td><td class="n">9</td><td class="n">10</td><td class="n">10</td><td class="n hi">11</td><td class="n hi">11</td><td class="n">9</td><td class="n">8</td><td class="n">10</td><td class="n lo">7</td><td class="n hi">11</td><td>Feb, Jun, Jul, Dec (11)</td></tr><tr><td><b>2023</b></td><td class="n">12</td><td class="n lo">8</td><td class="n">9</td><td class="n">9</td><td class="n">10</td><td class="n">9</td><td class="n hi">14</td><td class="n">10</td><td class="n">9</td><td class="n">10</td><td class="n">10</td><td class="n lo">8</td><td>Jul (14)</td></tr><tr><td><b>2024</b></td><td class="n">10</td><td class="n">11</td><td class="n">10</td><td class="n">10</td><td class="n">11</td><td class="n">11</td><td class="n">10</td><td class="n">11</td><td class="n">11</td><td class="n">11</td><td class="n">10</td><td class="n">9</td><td>No clear peak (9–11)</td></tr><tr><td><b>2025</b></td><td class="n lo">17</td><td class="n">25</td><td class="n">26</td><td class="n">30</td><td class="n">33</td><td class="n">38</td><td class="n">61</td><td class="n hi">79</td><td class="n">73</td><td class="n">53</td><td class="n">53</td><td class="n">47</td><td>Aug (79)</td></tr><tr><td><b>2026</b></td><td class="n lo">46</td><td class="n">55</td><td class="n">63</td><td class="n">59</td><td class="n">64</td><td class="n">75</td><td class="n hi">83</td><td class="n">79</td><td class="n">75</td><td class="n">75</td><td class="n">60</td><td class="n">57</td><td>Jul (83)</td></tr></table>
+
+<!-- ============ 2027 plan ============ -->
+<h2><span class="num">2</span>2027 Plan: pages to create and update</h2>
+<p class="q">The specific pages to create or update in 2027, by service and location.</p>
+
+<h3>Water heater and tankless pages</h3>
+<table class="small plan">
+  <colgroup><col style="width:22%"><col style="width:14%"><col style="width:12%"><col style="width:8%"><col style="width:44%"></colgroup>
+  <tr><th>Page (URL)</th><th>Service</th><th>Location</th><th>Type</th><th>Specific work</th></tr>
+  <tr><td><code>/water-heaters/tankless-water-heater-repair/</code></td><td>Tankless water heater diagnostics and repair</td><td>Hickory, NC</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>Expand to ~1,500 words.</li>
+    <li>New H2 "How We Diagnose a Tankless Unit".</li>
+    <li>New H2 "Common Navien Error Codes We Fix".</li>
+    <li>Navien NPE/NPN/NCB, factory-trained and parts-on-truck content, moved from the Catawba tankless page.</li>
+    <li>Navien Service Specialist status near the top.</li>
+    <li>A short maintenance paragraph linking to the new maintenance page.</li>
+    <li>3–4 diagnostic job examples.</li></ul></td></tr>
+  <tr><td><code>/water-heaters/water-heater-repair/</code></td><td>Water heater repair (gas and electric tank)</td><td>Hickory, NC</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>Expand to ~1,300 words.</li>
+    <li>New H2 "Electric Water Heater Repair" (elements, thermostats, breakers).</li>
+    <li>New H2 "Repair or Replace? How We Decide", linking to the new Replacement page.</li>
+    <li>Real cost ranges in the FAQ.</li>
+    <li>2–3 job examples (one gas, one electric).</li></ul></td></tr>
+  <tr><td><code>/water-heaters/water-heater-installation/</code></td><td>New water heater installation</td><td>Hickory, NC</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>Move the "Signs It's Time for Replacement" section to the new Replacement page.</li>
+    <li>Refocus the page on new installs, upgrades and new construction.</li>
+    <li>New H2 on permits, code and expansion tanks.</li>
+    <li>One paragraph on heat pump units, linking to the Heat Pump page.</li>
+    <li>Warranty terms.</li></ul></td></tr>
+  <tr><td><code>/water-heaters/tankless-water-heater-installation/</code></td><td>Tankless installation and tank-to-tankless conversion</td><td>Hickory, NC</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>New H2 "Sizing Your Tankless System".</li>
+    <li>New H2 on cost and payback vs a tank.</li>
+    <li>New H2 on gas vs electric tankless.</li>
+    <li>One Mooresville/Iredell conversion job.</li>
+    <li>Real reviews on the page, since the title claims "5-Star".</li></ul></td></tr>
+  <tr><td><code>/water-heaters/</code></td><td>Water heater hub (all water heater services)</td><td>Hickory, NC and Catawba County</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>New H2 "Our Water Heater Services", with the service cards changed to H3s.</li>
+    <li>New cards for Replacement and Heat Pump.</li>
+    <li>"Repair or replace?" summary linking to both pages.</li>
+    <li>Hickory cost-range FAQ.</li>
+    <li>1 job example and a review strip.</li></ul></td></tr>
+  <tr><td>All 5 water heater pages above</td><td>Water heater services</td><td>All 12 towns</td><td><span class="tag t-warn">Update</span></td><td>Add a "Where we service water heaters" block linking to all 12 town pages. On the tankless pages, put Mooresville, Troutman, Statesville and Denver first.</td></tr>
+  <tr><td><code>/service-areas/catawba-nc/water-heater-repair/</code></td><td>Water heater repair</td><td>Catawba, NC</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>Retarget the copy to Catawba County if that's the intent.</li>
+    <li>Genuinely local detail (Catawba water, wells, housing age).</li>
+    <li>1 local job.</li></ul></td></tr>
+  <tr><td><code>/service-areas/catawba-nc/tankless-water-heater/</code></td><td>Tankless water heater service</td><td>Catawba County, NC</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>Cut to ~700 words of Catawba-specific copy.</li>
+    <li>Move the general Navien content to Tankless Repair.</li>
+    <li>Drop the maintenance section, which the new maintenance page will cover.</li>
+    <li>Link to Tankless Repair and Water Heater Repair.</li></ul></td></tr>
+  <tr><td><code>/water-heaters/water-heater-replacement/</code></td><td>Water heater replacement</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td><b>Why:</b> "Water heater replacement" is the largest water heater search: 246K US searches/mo, plus 33.1K for the cost question. Search Console shows ~90 Hickory replacement impressions with no page built for them, and no top competitor has a dedicated replacement page.
+    <ul>
+      <li>H2 sections: Signs it's time; Repair or replace (decision table); Replacement options (electric tank, gas tank, heat pump, tankless); Same-day and next-day swaps and haul-away; Code items (expansion tank, pan, T&amp;P valve); Hickory cost ranges and financing; Recent replacements (2–3 jobs); FAQ.</li>
+      <li>Service and FAQPage schema.</li></ul></td></tr>
+  <tr><td><code>/water-heaters/tankless-water-heater-maintenance/</code></td><td>Tankless descaling and maintenance</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td><b>Why:</b> It's the entry point to his highest-profit work. Tankless demand peaks December–February, hard-water damage is already an FAQ question on his site, and no top competitor has a page.
+    <ul>
+      <li>H2 sections: Why hard water matters; What the flush includes; How often; Maintenance plan tie-in; Seasonal offer.</li>
+      <li>Service schema.</li></ul></td></tr>
+  <tr><td><code>/water-heaters/heat-pump-water-heater/</code></td><td>Heat pump (hybrid) water heaters</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td><b>Why:</b> 27.1K US searches/mo, and 73% of Catawba homes heat with electricity, which is the natural market for these units. It isn't mentioned anywhere on the site, and no top competitor has a page.
+    <ul>
+      <li>H2 sections: How it works; Is your home a fit (space, closet, climate); Savings vs an electric tank; Rebates and incentives (verify with Duke Energy before publishing); Installation; FAQ.</li>
+      <li>Service schema.</li></ul></td></tr>
+</table>
+
+<h3>Sewer repair and maintenance</h3>
+<table class="small plan">
+  <colgroup><col style="width:22%"><col style="width:14%"><col style="width:12%"><col style="width:8%"><col style="width:44%"></colgroup>
+  <tr><th>Page (URL)</th><th>Service</th><th>Location</th><th>Type</th><th>Specific work</th></tr>
+  <tr><td><code>/drain-and-sewer/sewer-repair-and-maintenance/</code></td><td>Sewer line repair and maintenance</td><td>Hickory, NC</td><td><span class="tag t-warn">Update</span></td><td><b>Why:</b> The URL says repair and maintenance, but the title and H1 target "Sewer Line Replacement". "sewer line repair" is the far bigger search: 90.5K US searches/mo with "very easy" difficulty (KD 12), plus 60.5K for "sewer line repair near me", against 9.9K for replacement. "sewer line repair hickory" is split across 7 of his URLs (this page at position 14.3), and the page overall sits at position 42.5 with 0 clicks. The Hickory Business Profile already ranks at 1.2 for "sewer line repair", so the demand is there.
+    <ul>
+      <li>Retarget the title and H1 to "Sewer Line Repair &amp; Maintenance in Hickory, NC".</li>
+      <li>Expand from ~650 to ~1,300 words.</li>
+      <li>New H2 "Sewer Line Repair Options": spot repair, trenchless lining and pipe bursting (confirm which methods the client offers).</li>
+      <li>New H2 "Sewer Line Maintenance": root control, scheduled jetting, camera check-ups, tie-in to the maintenance plan.</li>
+      <li>Keep "Finding the Cause", "Tree Roots and Aging Sewer Pipes" and "Signs Your Sewer Line May Be Failing".</li>
+      <li>Repair cost ranges in the FAQ.</li>
+      <li>2–3 local sewer repair jobs.</li>
+      <li>Link to the new Sewer Line Replacement and Sewer Camera Inspection pages.</li></ul></td></tr>
+  <tr><td><code>/drain-and-sewer/sewer-line-replacement/</code></td><td>Sewer line replacement</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td><b>Why:</b> A content gap vs all-county-plumbing.com and acehardwarehomeservices.com. "sewer line repair hickory" has 139 impressions spread across 7 of his URLs, demand peaks in August, and 47% of Hickory homes were built before 1980.
+    <ul>
+      <li>H2 sections: Camera diagnosis; Repair vs replace; Methods; Hickory's older sewer lines; Cost and financing; Jobs; FAQ.</li>
+      <li>Move the replacement content (replacement options, replacement cost) here from the Sewer Repair and Maintenance page, so the two pages don't compete.</li></ul></td></tr>
+  <tr><td><code>/drain-and-sewer/sewer-camera-inspection/</code></td><td>Sewer camera inspection</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td><b>Why:</b> A content gap vs all-county-plumbing.com and 3rdrockplumbing.com. It's an entry service that leads to sewer repair and replacement jobs.
+    <ul>
+      <li>H2 sections: When to inspect; What the camera finds; Pre-purchase inspections; Next steps.</li>
+      <li>Hydro jetting stays within the Drain Cleaning page.</li></ul></td></tr>
+</table>
+
+<h3>Water treatment</h3>
+<table class="small plan">
+  <colgroup><col style="width:22%"><col style="width:14%"><col style="width:12%"><col style="width:8%"><col style="width:44%"></colgroup>
+  <tr><th>Page (URL)</th><th>Service</th><th>Location</th><th>Type</th><th>Specific work</th></tr>
+  <tr><td><code>/water-treatment/water-softener/</code></td><td>Water softener installation and service</td><td>Hickory, NC</td><td><span class="tag t-warn">Update</span></td><td><b>Why:</b> "water softener installation" has 110K US searches/mo (KD 39), and "water softener installation cost" 6.6K (KD 10). The page has ~1,300 words but is generic: no brands, sizing, salt, prices or jobs, and it sits at position 47.9. Hard water is also what damages tankless units, so this page supports his highest-profit work.
+    <ul>
+      <li>New H2 "Protecting Your Tankless Water Heater from Hard Water", linking to Tankless Repair and the new Tankless Maintenance page.</li>
+      <li>New H2 "Sizing a Softener for Your Home" (grain capacity, household size, well vs city water).</li>
+      <li>Water testing, salt and regeneration, and brands installed.</li>
+      <li>Installation cost ranges in the FAQ.</li>
+      <li>2 local jobs, including one well home.</li></ul></td></tr>
+  <tr><td><code>/water-treatment/water-filtration-system/</code></td><td>Water filtration systems</td><td>Hickory, NC</td><td><span class="tag t-warn">Update</span></td><td><b>Why:</b> "water filtration system installation" has 3.6K US searches/mo, and "well water filtration system installation" 1.3K with low difficulty (KD 17). Search Console shows "water filtration installation near me" at position 16, but the page itself sits at 41.9. It doesn't cover iron, reverse osmosis or water testing.
+    <ul>
+      <li>New H2 "Well Water Filtration": iron, sulfur smell and sediment, the common problems on private wells.</li>
+      <li>New H2 "Under-Sink Reverse Osmosis".</li>
+      <li>New H2 "Water Testing", explaining how the system is chosen.</li>
+      <li>Brands installed and cost ranges.</li>
+      <li>2 local jobs.</li></ul></td></tr>
+  <tr><td><code>/water-treatment/</code></td><td>Water treatment hub</td><td>Hickory, NC</td><td><span class="tag t-warn">Update</span></td><td><b>Why:</b> It drew 430 impressions at position 10.3, but mostly for brand and "best plumber in Hickory" searches, not water treatment. The copy is hedged and doesn't say what A&amp;B actually installs.
+    <ul>
+      <li>Short sections that summarize and link to Water Softener, Water Filtration and Well Pump Services.</li>
+      <li>New H2 "How We Test Your Water".</li>
+      <li>Replace the generic "Choosing the Right Solution" and "Other Solutions" sections with the specific equipment A&amp;B installs.</li>
+      <li>1 job example.</li></ul></td></tr>
+</table>
+
+<h3>Well pump repair</h3>
+<table class="small plan">
+  <colgroup><col style="width:22%"><col style="width:14%"><col style="width:12%"><col style="width:8%"><col style="width:44%"></colgroup>
+  <tr><th>Page (URL)</th><th>Service</th><th>Location</th><th>Type</th><th>Specific work</th></tr>
+  <tr><td><code>/plumbing/well-pump-services/</code></td><td>Well pump repair, replacement and installation</td><td>Hickory, NC</td><td><span class="tag t-warn">Update</span></td><td><b>Why:</b> "well pump repair" has 14.8K US searches/mo with "easy" difficulty (KD 15), plus 4.4K for "well pump repair near me" (KD 4). Search Console shows "well pump repair" at position 13.1 and "well pump repair hickory nc" at 14.3, close to page one. The page has ~1,500 words, but its main sections use H4 headings and it skips jet pumps, pressure switches, brands and jobs.
+    <ul>
+      <li>Change the top section headings from H4 to H2.</li>
+      <li>New H2 "How We Diagnose Well Pump Problems" (pressure, wiring, check valve, pump and motor), moved from the Catawba page.</li>
+      <li>New H2s on jet pumps and on pressure tanks and pressure switches.</li>
+      <li>New H2 "No Water? What to Check First".</li>
+      <li>Brands serviced, repair vs replacement cost ranges, and 2 local jobs.</li></ul></td></tr>
+  <tr><td><code>/service-areas/catawba-nc/well-pump-repair/</code></td><td>Well pump repair</td><td>Catawba, NC</td><td><span class="tag t-warn">Update</span></td><td><b>Why:</b> 131 impressions at position 64.8, many of them for towns far outside the service area (Mebane, Hillsborough). Most of its technical content is generic and overlaps the main Well Pump Services page.
+    <ul>
+      <li>Move the general diagnostic content to Well Pump Services.</li>
+      <li>Keep and expand the Catawba County detail: Lake Hickory, local well depths and ages, the ZIP codes served.</li>
+      <li>1 Catawba well pump job.</li>
+      <li>Link from the Catawba hub page.</li></ul></td></tr>
+</table>
+
+<h3>Town pages</h3>
+<table class="small plan">
+  <colgroup><col style="width:22%"><col style="width:14%"><col style="width:12%"><col style="width:8%"><col style="width:44%"></colgroup>
+  <tr><th>Page (URL)</th><th>Service</th><th>Location</th><th>Type</th><th>Specific work</th></tr>
+  <tr><td><code>/service-areas/hickory-nc/</code></td><td>All services (Hickory Business Profile landing page)</td><td>Hickory, NC</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>Add links to Water Heater Installation and Tankless Repair.</li>
+    <li>Repoint the Navien card to Tankless Repair.</li>
+    <li>1 water heater job and 1 drain/sewer job, naming the neighborhood.</li></ul></td></tr>
+  <tr><td><code>/service-areas/conover-nc/</code></td><td>All services (Conover Business Profile landing page)</td><td>Conover, NC</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>Add links to Water Heater Installation and Tankless Repair.</li>
+    <li>1 water heater job and 1 drain/sewer job.</li>
+    <li>Fix the broken "Lincolnton" link in the FAQ.</li></ul></td></tr>
+  <tr><td><code>/service-areas/mooresville-nc/</code></td><td>All services</td><td>Mooresville, NC</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>1 tankless upgrade job.</li>
+    <li>Keep its services block as the model for the other town pages.</li></ul></td></tr>
+  <tr><td><code>/service-areas/catawba-nc/</code></td><td>All services (Catawba hub)</td><td>Catawba, NC</td><td><span class="tag t-warn">Update</span></td><td><ul>
+    <li>Link to its 3 sub-pages: water heater repair, well pump repair, tankless.</li>
+    <li>Add a sentence on well pump repair.</li>
+    <li>Link to Water Heater Installation.</li></ul></td></tr>
+  <tr><td><code>/service-areas/newton-nc/</code>, <code>/claremont-nc/</code>, <code>/maiden-nc/</code>, <code>/statesville-nc/</code>, <code>/troutman-nc/</code>, <code>/denver-nc/</code>, <code>/lincolnton-nc/</code>, <code>/sherrills-ford-nc/</code></td><td>All services</td><td>Each town</td><td><span class="tag t-warn">Update</span></td><td>Add Mooresville's services block to each page, linking to all 4 water heater pages plus drain, sewer, well pump, gas line, softener, filtration, commercial and same-day.</td></tr>
+</table>
+
+<h3>Other service pages</h3>
+<table class="small plan">
+  <colgroup><col style="width:22%"><col style="width:14%"><col style="width:12%"><col style="width:8%"><col style="width:44%"></colgroup>
+  <tr><th>Page (URL)</th><th>Service</th><th>Location</th><th>Type</th><th>Specific work</th></tr>
+  <tr><td><code>/plumbing/leak-detection/</code></td><td>Leak detection and slab leak repair</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td><b>Why:</b> A content gap vs all-county-plumbing.com and acehardwarehomeservices.com. "plumbing leak repair hickory nc" has 84 impressions with no matching page, and "slab leak repair" has 18.1K US searches/mo.
+    <ul>
+      <li>H2 sections: Signs; Detection methods; Slab leak repair options; Insurance notes; Jobs; FAQ.</li>
+      <li>Link to it from the homepage section on leaks and from the Same-Day page.</li></ul></td></tr>
+  <tr><td><code>/plumbing/repiping/</code></td><td>Repiping (galvanized and polybutylene replacement)</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td><b>Why:</b> A content gap vs enecoinc.com and 3rdrockplumbing.com. "repiping hickory nc" has 88 impressions, and 47% of Hickory homes were built before 1980.
+    <ul>
+      <li>H2 sections: Galvanized and polybutylene in Hickory homes; PEX vs copper; The process; Cost; Jobs.</li>
+      <li>Link to it from the galvanized-pipe blog post and the Residential Plumbing page.</li></ul></td></tr>
+  <tr><td><code>/plumbing/sump-pump/</code></td><td>Sump pump installation and repair</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td><b>Why:</b> A content gap vs rotorooter.com/hickory. "sump pump installation" has 141 impressions at position 3.5, but they land on a blog post rather than a service page. Confirm the client offers this service before building it.
+    <ul>
+      <li>H2 sections: Signs you need one; Installation; Battery backup; Repair; Towns served; FAQ.</li>
+      <li>Retitle the existing sump pump blog post as a question-style guide that links here.</li></ul></td></tr>
+  <tr><td><code>/specials-and-savings/</code></td><td>Offers</td><td>Sitewide</td><td><span class="tag t-good">New</span></td><td><b>Why:</b> All 5 top competitors show offers.
+    <ul>
+      <li>Seasonal tankless descaling offer.</li>
+      <li>Water heater replacement offer.</li>
+      <li>Maintenance plan offer.</li>
+      <li>Financing through Wisetack.</li>
+      <li>Expiry dates and terms on every offer.</li></ul></td></tr>
+  <tr><td><code>/reviews/</code></td><td>Reviews</td><td>Sitewide</td><td><span class="tag t-good">New</span></td><td><b>Why:</b> His titles claim "Google 5-Star", but no page shows reviews.
+    <ul>
+      <li>Live Google reviews grouped by service, with tankless and Navien reviews first.</li>
+      <li>A "Leave us a review" link.</li></ul></td></tr>
+</table>
+
+<h3>Commercial pages</h3>
+<table class="small plan">
+  <colgroup><col style="width:22%"><col style="width:14%"><col style="width:12%"><col style="width:8%"><col style="width:44%"></colgroup>
+  <tr><th>Page (URL)</th><th>Service</th><th>Location</th><th>Type</th><th>Specific work</th></tr>
+  <tr><td><code>/plumbing/commercial-plumbing/</code></td><td>Commercial plumbing hub</td><td>Hickory, Conover, Statesville</td><td><span class="tag t-warn">Update</span></td><td>Build out the content outlined in Organic Audit, Section 5, including the Safety &amp; Compliance section once the OSHA details arrive. Fix the "conventional tank units" link so it goes to Water Heater Repair.</td></tr>
+  <tr><td><code>/plumbing/commercial-plumbing/commercial-water-heaters/</code></td><td>Commercial water heaters (tank and tankless)</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td>As outlined in Organic Audit, Section 5.</td></tr>
+  <tr><td><code>/plumbing/commercial-plumbing/commercial-drain-sewer/</code></td><td>Commercial drain and sewer</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td>As outlined in Organic Audit, Section 5.</td></tr>
+  <tr><td><code>/plumbing/commercial-plumbing/property-managers/</code></td><td>Plumbing for property managers and multi-family</td><td>Hickory, NC</td><td><span class="tag t-good">New</span></td><td>As outlined in Organic Audit, Section 5.</td></tr>
+  <tr><td><code>/about-us/maintenance-plans/</code></td><td>Maintenance plans</td><td>Sitewide</td><td><span class="tag t-warn">Update</span></td><td>Add a commercial service agreement section rather than building a separate page for it.</td></tr>
+</table>
+
+<h3>Existing blog posts</h3>
+<table class="small plan">
+  <colgroup><col style="width:40%"><col style="width:10%"><col style="width:50%"></colgroup>
+  <tr><th>Page (URL)</th><th>Type</th><th>Specific work</th></tr>
+  <tr><td><code>/identifying-galvanized-pipe-corrosion-hickorys-1950s-homes/</code></td><td><span class="tag t-warn">Update</span></td><td>Link to the new Repiping page.</td></tr>
+  <tr><td><code>/how-to-address-common-plumbing-problems-in-older-hickory-homes/</code></td><td><span class="tag t-warn">Update</span></td><td>Link to the new Repiping and Water Heater Replacement pages.</td></tr>
+  <tr><td><code>/understanding-anode-rod-corrosion-hidden-defender/</code></td><td><span class="tag t-warn">Update</span></td><td>Link to Water Heater Repair.</td></tr>
+  <tr><td><code>/tankless-vs-traditional-capacity-investment-compared/</code></td><td><span class="tag t-warn">Update</span></td><td>Link to Tankless Installation.</td></tr>
+</table>
+
+<h3>Blog increase: 4 posts per month</h3>
+<p>Raise blog publishing from occasional posts to <b>4 per month</b>.</p>
+<h4 class="sub">Blog types and allocation</h4>
+<table class="small plan"><colgroup><col style="width:18%"><col style="width:37%"><col style="width:45%"></colgroup>
+<tr><th>Type</th><th>What it does</th><th>Why</th></tr>
+<tr><td><b>Problem/Solution</b></td><td>Name a common plumbing problem, its causes, and the fix, ending with a link to the matching repair page.</td><td>It's how homeowners search when something breaks. Search Console already shows these searches for him ("gas water heater repair near me", "repair sewer line under house").</td></tr>
+<tr><td><b>Common Questions / FAQ</b></td><td>Answer one customer question per post, targeting People Also Ask and long-tail searches.</td><td>Semrush lists 757 question searches around "water softener installation" and 166 around "sewer line repair". Short, direct answers are what People Also Ask boxes and AI Overviews pull from.</td></tr>
+<tr><td><b>Service-Supporting</b></td><td>Support a priority service page and strengthen internal links to it.</td><td>Gives each service page in this plan supporting posts that link to it, which helps it rank.</td></tr>
+<tr><td><b>Educational</b></td><td>Explain how plumbing systems, equipment and services work.</td><td>Builds topical coverage and answers early research searches before someone is ready to call.</td></tr>
+<tr><td><b>Cost</b></td><td>Give honest price ranges and what drives the cost.</td><td>Cost searches are close to a buying decision: "water heater replacement cost" has 33.1K US searches/mo and "water softener installation cost" 6.6K with low difficulty (KD 10). None of his service pages gives price ranges yet.</td></tr>
+<tr><td><b>Comparison</b></td><td>Compare two options to help a homeowner decide.</td><td>Captures "vs" and "worth it" searches at the decision stage (tank vs tankless, softener vs filter). His existing "tankless vs traditional" post shows the format fits the site.</td></tr>
+</table>
+<h4 class="sub">Monthly focus</h4>
+<table class="small plan"><colgroup><col style="width:8%"><col style="width:27%"><col style="width:65%"></colgroup><tr><th>Month</th><th>Season</th><th>Services to focus on</th></tr>
+<tr><td><b>Jan</b></td><td>Winter: tankless peak, cold snaps</td><td>Tankless water heater diagnostics and repair; Water heater repair; Same-day plumbing (frozen and burst pipes)</td></tr>
+<tr><td><b>Feb</b></td><td>Winter: tankless peak</td><td>Tankless water heater maintenance and descaling; Water softener (hard water); Water heater repair</td></tr>
+<tr><td><b>Mar</b></td><td>Early spring</td><td>Water heater replacement; Leak detection; Drain cleaning</td></tr>
+<tr><td><b>Apr</b></td><td>Spring: water heater replacement high</td><td>Water heater replacement and installation; Leak detection; Sewer repair and maintenance</td></tr>
+<tr><td><b>May</b></td><td>Late spring: leak season starts</td><td>Leak detection; Well pump services; Drain cleaning</td></tr>
+<tr><td><b>Jun</b></td><td>Summer: leak season</td><td>Leak detection; Sewer repair and maintenance; Well pump services</td></tr>
+<tr><td><b>Jul</b></td><td>Summer: sewer and leak peak</td><td>Sewer repair and maintenance (incl. replacement); Leak detection; Drain cleaning</td></tr>
+<tr><td><b>Aug</b></td><td>Summer: sewer and leak peak</td><td>Sewer repair and maintenance; Leak detection; Water filtration</td></tr>
+<tr><td><b>Sep</b></td><td>Early fall</td><td>Well pump services; Water filtration; Drain cleaning</td></tr>
+<tr><td><b>Oct</b></td><td>Fall</td><td>Well pump services; Water softener and filtration; Gas line services</td></tr>
+<tr><td><b>Nov</b></td><td>Late fall: heating season starts</td><td>Water heater repair (winter prep); Tankless water heater maintenance; Gas line services; Maintenance plans</td></tr>
+<tr><td><b>Dec</b></td><td>Winter: tankless peak, cold snaps</td><td>Tankless water heater diagnostics and repair; Same-day plumbing (frozen pipes); Water heater replacement</td></tr>
+</table>
+</div>
+
+</body>
+</html>
